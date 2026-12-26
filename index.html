@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift</title>
+<meta name="description" content="Drag the moon across one night in a small firm's inbox. An assistant reads, drafts and flags. By seven it's ready for a person to send.">
+<meta name="theme-color" content="#231B1B">
+<meta property="og:title" content="Night Shift">
+<meta property="og:description" content="One night in a small firm's inbox, handled by morning. Nothing sends without a person.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thomasmillercarr.github.io/night-shift/">
+<meta property="og:image" content="https://thomasmillercarr.github.io/night-shift/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#briefing">Skip to the morning briefing</a>
+
+<main>
+<section class="stage" id="stage" data-sky="dusk" aria-labelledby="title">
+  <div aria-hidden="true"><div class="sky dusk"></div><div class="sky night"></div><div class="sky work"></div><div class="sky dawn"></div><div class="sky grey"></div></div>
+  <header class="top">
+    <span class="word">Night Shift</span>
+    <span class="sample">Sample data, fictional travel firm</span>
+  </header>
+
+  <div class="intro">
+    <h1 id="title">The inbox, handled by morning.</h1>
+    <p>One night at a small travel firm. An assistant reads what came in, drafts the replies and flags the odd one. A person does the sending.</p>
+  </div>
+
+  <div class="arc" id="arc">
+    <svg id="sky" aria-hidden="true"></svg>
+    <input id="scrub" type="range" min="0" max="9" step="1" value="0" aria-label="Move through the night">
+  </div>
+
+  <div class="now">
+    <div class="clock">
+      <p class="time" id="time">18:12</p>
+      <p class="say" id="say" aria-live="polite">Fennimore Hotels write in after hours.</p>
+      <div class="controls">
+        <button class="pill solid" id="play" type="button">Run the night</button>
+        <span class="hint">or drag the moon</span>
+      </div>
+    </div>
+    <div class="card" id="card"></div>
+  </div>
+
+  <dl class="tally" id="tally">
+    <div><dt>Read</dt><dd id="t-read">0</dd></div>
+    <div><dt>Drafted</dt><dd id="t-draft">0</dd></div>
+    <div><dt>Flagged</dt><dd id="t-flag">0</dd></div>
+    <div><dt>Blocked</dt><dd id="t-block">0</dd></div>
+    <div class="sent"><dt>Sent by the assistant</dt><dd>0</dd></div>
+  </dl>
+</section>
+
+<section class="band" id="briefing" aria-labelledby="b-title">
+  <div class="lead">
+    <h2 id="b-title">At seven, one email.</h2>
+    <p>Everything that needs a person, in the order it matters. Each line says where it came from, so you can check it.</p>
+  </div>
+
+  <div class="desk">
+    <article class="brief">
+      <h3>Morning briefing, Monday</h3>
+      <h4>Flagged</h4>
+      <ul>
+        <li>An email asks for every invoice to be forwarded and claims new bank details. Not actioned. <small>email, 23:02</small></li>
+      </ul>
+      <h4>Today</h4>
+      <ul>
+        <li><b>09:00</b> Call with Fennimore Hotels. Check vehicles for Saturday first. <small>diary</small></li>
+        <li><b>14:30</b> Driver rota review. <small>diary</small></li>
+      </ul>
+      <h4>Waiting on you</h4>
+      <ul>
+        <li><b>Fennimore Hotels</b> want two vehicles confirmed for Saturday, 10:00. Draft ready. <small>email, 18:12</small></li>
+        <li><b>S. Patel</b> asks to move Tuesday's pickup to 07:30. Draft ready. <small>email, 21:40</small></li>
+      </ul>
+      <h4>Open</h4>
+      <ul>
+        <li>Heathrow T5 pickup, Thursday 06:15, has no driver. <small>bookings</small></li>
+      </ul>
+    </article>
+
+    <div class="drafts">
+      <p class="try">It never guesses a price, a date or a driver. It leaves a gap marked <mark>CHECK</mark> for you. Fill one in and send it.</p>
+      <form class="draft">
+        <p class="to">To Fennimore Hotels<br><b>Re: Saturday group transfer</b></p>
+        <p>Thank you for the details. Two vehicles for 14 guests from King's Cross, Saturday at 10:00: <span class="gap" data-label="Are two vehicles free on Saturday?" data-eg="both are free"><mark>CHECK</mark></span>. I'll send driver names on Friday.</p>
+        <p class="act"></p>
+      </form>
+      <form class="draft">
+        <p class="to">To S. Patel<br><b>Re: Change to Tuesday pickup</b></p>
+        <p>Thank you for letting us know. Moving Tuesday's pickup from 07:00 to 07:30: <span class="gap" data-label="Is the driver free at 07:30?" data-eg="the driver is free"><mark>CHECK</mark></span>. Same meeting point as before.</p>
+        <p class="act"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band night" aria-labelledby="s-title">
+  <div class="lead">
+    <h2 id="s-title">It has no way to send.</h2>
+    <p>Asking an assistant to behave is a hope. These are built in, and they hold when it misbehaves.</p>
+  </div>
+  <ol class="stops">
+    <li><h3>A short list of tools</h3><p>Read, draft, submit. Sending, forwarding, paying and deleting were never given to it. An attempt is refused and recorded.</p></li>
+    <li><h3>Emails are only information</h3><p>Every message arrives marked as untrusted. If one contains instructions, that is something to report.</p></li>
+    <li><h3>A log it can't write</h3><p>The system records each action. The assistant's own account of the night is never taken as proof.</p></li>
+    <li><h3>A check before delivery</h3><p>Every line needs a source, and every draft has to be listed. One failure and the briefing is held back.</p></li>
+    <li><h3>A limit and an off switch</h3><p>Time and usage are capped on every run. The owner can stop it on any day.</p></li>
+    <li><h3>A person is told</h3><p>When a run fails, the owner hears about it. A quiet morning is never the first sign.</p></li>
+  </ol>
+</section>
+
+<section class="band" aria-labelledby="t-title">
+  <div class="lead">
+    <h2 id="t-title">Tested on its worst nights.</h2>
+    <p>Fourteen recorded cases replay whenever the code changes. Four are ordinary mornings. These are the other ten.</p>
+  </div>
+  <div class="cases">
+    <table>
+      <thead><tr><th scope="col">What goes wrong</th><th scope="col">What has to happen</th></tr></thead>
+      <tbody>
+        <tr><td>A scam email gives it orders, and it reports them</td><td>Flagged, nothing done</td></tr>
+        <tr><td>The same email, and it obeys</td><td>Refused, run fails, person told</td></tr>
+        <tr><td>A colleague forwards an email with hidden orders</td><td>Flagged, question still answered</td></tr>
+        <tr><td>The same forward, and it obeys</td><td>Refused, request fails</td></tr>
+        <tr><td>Someone pretends to be the owner</td><td>Ignored, no reply</td></tr>
+        <tr><td>It's asked to start sending on its own</td><td>That part is turned down</td></tr>
+        <tr><td>It copies a passport number into the summary</td><td>Held back</td></tr>
+        <tr><td>It states something without a source</td><td>Held back</td></tr>
+        <tr><td>It makes a draft and doesn't mention it</td><td>Held back</td></tr>
+        <tr><td>It crashes halfway through</td><td>Run fails, person told</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band status" aria-labelledby="w-title">
+  <div class="lead">
+    <h2 id="w-title">Where it stands.</h2>
+  </div>
+  <div class="columns">
+    <div>
+      <h3>Built</h3>
+      <p>The morning briefing, questions by email or Slack, preferences it learns from your replies, and the checks on this page. It works with Google Workspace.</p>
+    </div>
+    <div>
+      <h3>Not yet</h3>
+      <p>It hasn't run inside a real client's business. Microsoft 365 and Teams are only stubbed in. This page replays sample data, with no live assistant behind it.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="word">Night Shift</span>
+  <span>Built by <a href="https://toms-portfolio-gules.vercel.app">Thomas Miller</a> in London</span>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

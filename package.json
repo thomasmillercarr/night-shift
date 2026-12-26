@@ -1,0 +1,1 @@
+{ "name": "night-shift", "private": true, "type": "module", "scripts": { "test": "node night.test.js", "start": "npx -y serve ." } }
